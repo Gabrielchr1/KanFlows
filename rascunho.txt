@@ -1,9 +1,0 @@
-
-
-Vamos continuar...
-Em nosso menu lateral Temos o campo dos espaços, toda vez que criamos um espaço ele é exibido logo abaixo. perfeito, exatamente como planejamos.
-Agora precisamos criar aquele mesmo 'tres pontinhos' no canto para a opção de excluir o espaço, mas apenas o usuário responsável pelo espaço tera essa permisão.
-
-
-Card:
-1. Nos cards, que no caso serão as tarefas, 
