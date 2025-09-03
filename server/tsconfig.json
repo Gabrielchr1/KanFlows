@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                // Gera JavaScript moderno e compatível
+    "module": "NodeNext",             // Usa o sistema de módulos mais recente do Node.js
+    "moduleResolution": "NodeNext",     // Define como o TypeScript encontra os módulos
+    "baseUrl": "./src",                 // Define a pasta 'src' como a raiz para imports
+    "outDir": "./dist",                 // Pasta onde o JavaScript compilado será salvo
+    "sourceMap": true,                  // Ajuda a depurar o código TypeScript diretamente
+    "esModuleInterop": true,            // Melhora a compatibilidade entre diferentes tipos de módulos
+    "forceConsistentCasingInFileNames": true, // Evita erros em sistemas que diferenciam maiúsculas/minúsculas
+    "strict": true,                     // Habilita todas as regras de verificação de tipo mais rigorosas
+    "skipLibCheck": true                // Pula a verificação de tipos das bibliotecas (node_modules)
+  },
+  "include": ["src/**/*"],              // Diz ao TypeScript para compilar TUDO que estiver na pasta 'src'
+  "exclude": ["node_modules"]           // Diz ao TypeScript para IGNORAR a pasta 'node_modules'
+}

@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 1. Usuário (Nível mais alto)
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  spaces    Space[] // <-- CORREÇÃO: Um usuário tem uma lista de Espaços, não de Quadros.
+}
+
+// 2. Espaço (Pertence a um Usuário)
+model Space {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  icon        String
+  iconColor   String
+  isPrivate   Boolean  @default(true)
+
+  ownerId     Int
+  owner       User     @relation(fields: [ownerId], references: [id])
+
+  boards      Board[]
+}
+
+// 3. Quadro (Pertence a um Espaço)
+model Board {
+  id      Int      @id @default(autoincrement())
+  title   String
+  columns Column[]
+
+  spaceId Int
+  space   Space @relation(fields: [spaceId], references: [id], onDelete: Cascade) 
+}
+
+
+
+
+// 4. Coluna (Pertence a um Quadro)
+model Column {
+  id      Int      @id @default(autoincrement())
+  title   String
+  order   Int      @default(0) // <-- ADICIONE O @default(0) AQUI
+  color   String?
+  icon    String?
+  board   Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  boardId Int
+  cards   Card[]
+}
+
+
+
+// 5. Cartão (Pertence a uma Coluna)
+model Card {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  order       Int
+  priority    String?  // <-- NOVO CAMPO (opcional)
+  columnId    Int
+  column   Column @relation(fields: [columnId], references: [id], onDelete: Cascade) // <-- ADICIONE/CONFIRME AQUI
+}
